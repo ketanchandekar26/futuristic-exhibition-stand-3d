@@ -1,6 +1,6 @@
 # Futuristic Exhibition Stand 3D Model (`v1`–`v10`)
 
-Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition pavilion built cleanly from scratch across all progressive iterations (`option4`/`v1` through `v10`). Every version's script, `.blend`, `.glb`, `.obj`/`.mtl`, procedural textures, and Cycles renders are included to show the complete visual evolution.
+Procedural Blender 4.3 / 4.5 LTS (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition pavilion built cleanly from scratch across all progressive iterations (`option4`/`v1` through `v10`). Every version's script, `.blend`, `.glb`, `.obj`/`.mtl`, procedural textures, and Cycles renders are included to show the complete visual evolution.
 
 ![Isometric Exhibition Stand View](v10_final/tripo_stand_v10_renders/v10_01_isometric.png)
 
@@ -20,7 +20,7 @@ Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition 
 | **v7 (Mashrabiya Filigree)** | ![v7](versions/v07/tripo_stand_v7_renders/v7_01_isometric.png) | Vaulted 3D octagram lattice filigree Mashrabiya arcades across SE/SW facades, portal accent screens, lantern chandelier trio | [scripts/build_tripo_stand_v7.py](scripts/build_tripo_stand_v7.py) · [v07 renders (8)](versions/v07/tripo_stand_v7_renders) |
 | **v8 (Smooth PBR & AgX)** | ![v8](versions/v08/tripo_stand_v8_renders/v8_01_isometric.png) | Angle-aware BMesh edge-split smoothing, seamless surface PBR textures (concrete, Calacatta marble, walnut, oak slats, woven rug, cream leather) & `AgX` studio lighting | [scripts/build_tripo_stand_v8.py](scripts/build_tripo_stand_v8.py) · [v08 renders (8)](versions/v08/tripo_stand_v8_renders) |
 | **v9 (Botanical & Electronics)** | ![v9](versions/v09/tripo_stand_v9_renders/v9_01_isometric.png) | Branched trunks + multi-tone botanical leaf planters, articulated VESA arms/backpacks/webcams, backlit keyboards, espresso gauges/PID OLED, NFC totems, 6 open laptops + 360° speaker hub | [scripts/build_tripo_stand_v9.py](scripts/build_tripo_stand_v9.py) · [v09 renders (8)](versions/v09/tripo_stand_v9_renders) |
-| **v10 (Final — 1920 × 1080)** | ![v10](v10_final/tripo_stand_v10_renders/v10_01_isometric.png) | Dual-edge cyan halo rings & slim waterfall floor tracks, continuous charcoal-pocket saddle touch table + floor-mounted glass steles, high-contrast NE diorama, `1920 × 1080` renders | [scripts/build_tripo_stand_v10.py](scripts/build_tripo_stand_v10.py) · [v10 renders (8)](v10_final/tripo_stand_v10_renders) |
+| **v10 (Final — 1920 × 1080 GPU)** | ![v10](v10_final/tripo_stand_v10_renders/v10_01_isometric.png) | Isolated 20 m × 20 m studio plinth (outer concrete hall floor removed), restored 4-tier radial-truss Halo + waterfall Core with turnbuckles & seam brackets, enlarged axis-aligned glass boardroom, widened south Mashrabiya facades, repositioned SW island pods, updated `Cam_01`–`Cam_08`, and `1920 × 1080` OptiX GPU Cycles renders | [scripts/build_tripo_stand_v10.py](scripts/build_tripo_stand_v10.py) · [v10 renders (8)](v10_final/tripo_stand_v10_renders) |
 
 ---
 
@@ -35,7 +35,7 @@ Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition 
 
 ---
 
-## Full HD Gallery (`v10` — `1920 × 1080` Cycles CPU, 64 Samples, AgX)
+## Full HD Gallery (`v10` — `1920 × 1080` Cycles GPU `OPTIX`, 1000 Samples, `AgX`)
 
 | View | Preview |
 |---|---|
@@ -72,5 +72,5 @@ Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition 
 ## Regenerating in Blender
 
 ```bash
-"C:/Program Files/Blender Foundation/Blender 4.3/blender.exe" -b -P scripts/build_tripo_stand_v10.py
+"C:/Program Files/Blender Foundation/Blender 4.5/blender.exe" -b -P scripts/build_tripo_stand_v10.py
 ```

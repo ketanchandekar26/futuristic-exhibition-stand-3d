@@ -3,7 +3,7 @@ import bmesh
 import math
 import os
 import numpy as np
-from mathutils import Vector, Euler
+from mathutils import Vector, Euler, Matrix
 
 # ==============================================================================
 # TEXTURE SYNTHESIS ENGINE (HIGH-RES CRISP UI & WATERFALL TEXTURES VIA NUMPY)
@@ -930,6 +930,27 @@ def create_hollow_cylinder_core(name, cx, cy, r_out, r_in, z_bot, z_top, mat_out
     obj_in.data.materials.append(mat_inner)
     set_collection(obj_in, coll)
 
+    for r_i in range(16):
+        ang = 2 * math.pi * r_i / 16.0
+        rx, ry = cx + math.cos(ang) * (r_out + 0.005), cy + math.sin(ang) * (r_out + 0.005)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(rx, ry, (z_bot + z_top) * 0.5))
+        rib = bpy.context.active_object
+        rib.name = f"{name}_LED_Seam_{r_i+1}"
+        rib.scale = (0.014, 0.014, z_top - z_bot)
+        rib.rotation_euler = (0, 0, ang)
+        rib.data.materials.append(mat_frame)
+        set_collection(rib, coll)
+
+        # Top & Bottom Brushed Gold Cabinet Clamping Brackets
+        for bz in [z_bot + 0.06, z_top - 0.06]:
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=(cx + math.cos(ang) * (r_out + 0.014), cy + math.sin(ang) * (r_out + 0.014), bz))
+            br = bpy.context.active_object
+            br.name = f"{name}_Bracket_{r_i+1}_{bz:.1f}"
+            br.scale = (0.03, 0.032, 0.09)
+            br.rotation_euler = (0, 0, ang)
+            br.data.materials.append(mat_gold)
+            set_collection(br, coll)
+
     return obj_out, obj_in
 
 
@@ -1604,7 +1625,8 @@ def create_tripo_stand_v10():
     # --------------------------------------------------------------------------
     # 1. SYNTHESIZE & PACK HIGH-RES UI + SURFACE PBR TEXTURES
     # --------------------------------------------------------------------------
-    out_dir = r"C:\Users\KetanChandekar\Downloads\github"
+    out_dir = os.environ.get("TRIPO_OUT_DIR", r"C:\Users\KetanChandekar\Downloads\github")
+    os.makedirs(out_dir, exist_ok=True)
     tex_dir = os.path.join(out_dir, "tripo_stand_v10_textures")
     imgs = generate_all_ui_textures(tex_dir)
 
@@ -1729,7 +1751,7 @@ def create_tripo_stand_v10():
     make_pbr("Mat_Corian_White", (0.945, 0.95, 0.955, 1.0), roughness=0.20, coat=0.20, bump_scale=35.0, bump_str=0.012)
     make_pbr("Mat_Champagne_Gold", (0.78, 0.64, 0.42, 1.0), roughness=0.22, metallic=0.94, bump_scale=120.0, bump_str=0.018)
     make_pbr("Mat_Mashrabiya_Gold", (0.82, 0.67, 0.40, 1.0), roughness=0.23, metallic=0.93, bump_scale=90.0, bump_str=0.02)
-    make_pbr("Mat_Halo_Metallic", (0.14, 0.16, 0.19, 1.0), roughness=0.22, metallic=0.88, coat=0.25, bump_scale=110.0, bump_str=0.015)
+    make_pbr("Mat_Halo_Metallic", (0.24, 0.27, 0.30, 1.0), roughness=0.20, metallic=0.90, coat=0.25, bump_scale=110.0, bump_str=0.015)
     make_pbr("Mat_Dark_Metal", (0.065, 0.075, 0.088, 1.0), roughness=0.26, metallic=0.86, bump_scale=85.0, bump_str=0.02)
     make_pbr("Mat_TouchTable_Charcoal", (0.035, 0.040, 0.048, 1.0), roughness=0.42, metallic=0.12, coat=0.08, bump_scale=65.0, bump_str=0.015)
     make_pbr("Mat_Chrome", (0.92, 0.93, 0.95, 1.0), roughness=0.07, metallic=0.98)
@@ -1762,7 +1784,7 @@ def create_tripo_stand_v10():
     make_pbr("Mat_Warm_Lamp", (1.0, 0.75, 0.38, 1.0), roughness=0.20, emit_col=(1.0, 0.72, 0.34, 1.0), emit_str=5.2)
 
     # Crisp Texture-Mapped UI Screen & Waterfall Materials
-    make_emissive_image_mat("Mat_Cylinder_Waterfall", imgs["Tex_Core_Waterfall_LED"], emit_strength=3.2, roughness=0.14)
+    make_emissive_image_mat("Mat_Cylinder_Waterfall", imgs["Tex_Core_Waterfall_LED"], emit_strength=2.6, roughness=0.14)
     make_emissive_image_mat("Mat_Radar_UI", imgs["Tex_Screen_CyberRadar"], emit_strength=2.2, roughness=0.06)
     make_emissive_image_mat("Mat_SCADA_UI", imgs["Tex_Screen_SCADA_Telemetry"], emit_strength=2.0, roughness=0.06)
     make_emissive_image_mat("Mat_Glass_Holo", imgs["Tex_Screen_Holo_Overlay"], emit_strength=2.0, roughness=0.04, is_transparent=True)
@@ -1772,13 +1794,6 @@ def create_tripo_stand_v10():
     # --------------------------------------------------------------------------
     # 2. PLATFORM BASE, BOULEVARD, DECKS, UPLIGHTS & THRESHOLDS
     # --------------------------------------------------------------------------
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, -0.02))
-    hall = bpy.context.active_object
-    hall.name = "Expo_Hall_Concrete_Floor"
-    hall.scale = (360.0, 360.0, 0.04)
-    hall.data.materials.append(mats["Mat_Concrete_Hall"])
-    set_collection(hall, coll_platform)
-
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.015))
     edge_glow = bpy.context.active_object
     edge_glow.name = "Stand_Perimeter_Cyan_Glow"
@@ -1793,8 +1808,10 @@ def create_tripo_stand_v10():
     obsidian_base.data.materials.append(mats["Mat_Obsidian_Boulevard"])
     set_collection(obsidian_base, coll_platform)
 
-    for idx, rad in enumerate([1.94, 2.22, 2.50, 2.78, 3.06]):
+    for idx, (rad, r_scl) in enumerate([(1.94, 1.0), (2.22, 1.0), (2.50, 0.9735), (2.78, 0.9636)]):
         create_annular_ring(f"Center_Floor_Ring_{idx+1}", 0, 0, rad - 0.008, rad + 0.008, 0.099, 0.104, mats["Mat_Neon_Cyan"], coll_platform, segs=96)
+        if r_scl != 1.0:
+            bpy.data.objects[f"Center_Floor_Ring_{idx+1}"].scale = (r_scl, r_scl, r_scl)
 
     for sx, sy in [(-1, 1), (1, 1), (1, -1), (-1, -1)]:
         for t_idx, offset in enumerate([1.28, 0.92]):
@@ -1856,13 +1873,18 @@ def create_tripo_stand_v10():
         extrude_2d_ribbon_strip(f"{q_name}_ThresholdInlay", inlay_pts, 0.018, z_deck - 0.002, z_deck + 0.003, mats["Mat_Champagne_Gold"], q_coll)
 
     # --------------------------------------------------------------------------
-    # 3. CENTRAL 360° WATERFALL CORE & SUSPENDED HALO CHANDELIER (IMAGE 1 MATCH)
+    # 3. CENTRAL 360° FOUNTAIN CORE, WATERFALL TOWER & HALO CHANDELIER
     # --------------------------------------------------------------------------
-    create_annular_ring("Core_Base_Step1_Dark", 0, 0, 1.66, 1.79, 0.10, 0.165, mats["Mat_Dark_Metal"], coll_core, segs=96)
-    create_annular_ring("Core_Base_WaterTrough_Glow", 0, 0, 1.71, 1.76, 0.162, 0.190, mats["Mat_Neon_Cyan"], coll_core, segs=96)
+    create_annular_ring("Core_Base_Step1_Dark", 0, 0, 1.70, 2.02, 0.10, 0.18, mats["Mat_Dark_Metal"], coll_core, segs=72)
+    create_annular_ring("Core_Base_Step2_Gold", 0, 0, 1.65, 1.92, 0.18, 0.28, mats["Mat_Champagne_Gold"], coll_core, segs=72)
+    create_annular_ring("Core_Base_WaterTrough_Glow", 0, 0, 1.68, 1.85, 0.28, 0.34, mats["Mat_Neon_Cyan"], coll_core, segs=72)
+    create_annular_ring("Core_Base_LowerClampingRing", 0, 0, 1.68, 1.77, 0.34, 0.42, mats["Mat_Dark_Metal"], coll_core, segs=72)
 
-    create_hollow_cylinder_core("Core_Tower", 0.0, 0.0, 1.72, 1.42, 0.185, 5.16, mats["Mat_Cylinder_Waterfall"], mats["Mat_Void_Black"], mats["Mat_Dark_Metal"], mats["Mat_Champagne_Gold"], coll_core, segs=96)
-    create_annular_ring("Core_Top_Rim_Dark", 0, 0, 1.40, 1.745, 5.12, 5.21, mats["Mat_Void_Black"], coll_core, segs=96, bevel_outer=0.008)
+    create_hollow_cylinder_core("Core_Tower", 0.0, 0.0, 1.72, 1.48, 0.42, 5.12, mats["Mat_Cylinder_Waterfall"], mats["Mat_Void_Black"], mats["Mat_Dark_Metal"], mats["Mat_Champagne_Gold"], coll_core, segs=72)
+    create_annular_ring("Core_Base_WaterRipple_Outer", 0, 0, 1.85, 1.98, 0.14, 0.19, mats["Mat_Glass_Diorama_Tint"], coll_core, segs=72)
+    create_annular_ring("Core_Top_Rim_Dark", 0, 0, 1.47, 1.77, 5.08, 5.16, mats["Mat_Halo_Metallic"], coll_core, segs=72, bevel_outer=0.008)
+    create_annular_ring("Core_Top_Rim_CyanLED", 0, 0, 1.74, 1.78, 5.10, 5.14, mats["Mat_Neon_Cyan"], coll_core, segs=72)
+    create_annular_ring("Core_Inner_Top_CoveGlow", 0, 0, 1.45, 1.48, 4.92, 4.96, mats["Mat_Neon_Cyan"], coll_core, segs=64)
 
     # 8 Illuminated Boulevard Entrance Edge Wayfinding Bollards
     for eb_i, (ex_b, ey_b, erot) in enumerate([
@@ -1884,43 +1906,54 @@ def create_tripo_stand_v10():
         eb_cap.data.materials.append(mats["Mat_Neon_Cyan"])
         set_collection(eb_cap, coll_platform)
 
-    for h_i, (r_in, r_out) in enumerate([(2.02, 2.26), (2.42, 2.66), (2.82, 3.06), (3.22, 3.46)]):
-        z_h = 5.44
-        create_annular_ring(f"Halo_Titanium_Body_{h_i+1}", 0, 0, r_in + 0.012, r_out - 0.012, z_h + 0.018, z_h + 0.135, mats["Mat_Halo_Metallic"], coll_core, segs=96, bevel_outer=0.008)
-        create_annular_ring(f"Halo_Cyan_InnerEdge_{h_i+1}", 0, 0, r_in - 0.008, r_in + 0.014, z_h + 0.015, z_h + 0.132, mats["Mat_Neon_Cyan"], coll_core, segs=96)
-        create_annular_ring(f"Halo_Cyan_OuterEdge_{h_i+1}", 0, 0, r_out - 0.014, r_out + 0.008, z_h + 0.015, z_h + 0.132, mats["Mat_Neon_Cyan"], coll_core, segs=96)
-        create_annular_ring(f"Halo_Cyan_Diffuser_{h_i+1}", 0, 0, r_in + 0.018, r_out - 0.018, z_h, z_h + 0.022, mats["Mat_Neon_Cyan"], coll_core, segs=96)
+    for h_i, (r_in, r_out) in enumerate([(2.00, 2.24), (2.42, 2.66), (2.84, 3.08), (3.26, 3.50)]):
+        z_h = 5.42 + h_i * 0.035
+        create_annular_ring(f"Halo_Titanium_Body_{h_i+1}", 0, 0, r_in, r_out, z_h + 0.035, z_h + 0.145, mats["Mat_Halo_Metallic"], coll_core, segs=72, bevel_outer=0.01)
+        create_annular_ring(f"Halo_Gold_Accent_{h_i+1}", 0, 0, r_out - 0.025, r_out + 0.005, z_h + 0.135, z_h + 0.155, mats["Mat_Champagne_Gold"], coll_core, segs=72)
+        create_annular_ring(f"Halo_Cyan_Diffuser_{h_i+1}", 0, 0, r_in + 0.025, r_out - 0.025, z_h, z_h + 0.038, mats["Mat_Neon_Cyan"], coll_core, segs=72)
 
-    for a_deg in [45.0, 135.0, 225.0, 315.0]:
+    for a_deg in [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]:
         a = math.radians(a_deg)
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(math.cos(a) * 2.74, math.sin(a) * 2.74, 5.415))
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(math.cos(a) * 2.75, math.sin(a) * 2.75, 5.56))
         st = bpy.context.active_object
         st.name = f"Halo_Radial_Truss_{a_deg:.1f}"
-        st.scale = (1.42, 0.036, 0.028)
+        st.scale = (1.65, 0.055, 0.055)
         st.rotation_euler = (0, 0, a)
         st.data.materials.append(mats["Mat_Dark_Metal"])
         set_collection(st, coll_core)
-        for r_spot in [2.14, 2.94]:
-            bpy.ops.mesh.primitive_cylinder_add(radius=0.036, depth=0.065, location=(math.cos(a) * r_spot, math.sin(a) * r_spot, 5.38), vertices=14)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(math.cos(a) * 2.75, math.sin(a) * 2.75, 5.595))
+        st_g = bpy.context.active_object
+        st_g.name = f"Halo_Radial_TrussGold_{a_deg:.1f}"
+        st_g.scale = (1.62, 0.028, 0.018)
+        st_g.rotation_euler = (0, 0, a)
+        st_g.data.materials.append(mats["Mat_Champagne_Gold"])
+        set_collection(st_g, coll_core)
+        for r_spot in [2.12, 2.96]:
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=0.09, location=(math.cos(a) * r_spot, math.sin(a) * r_spot, 5.38), vertices=14)
             sp_can = bpy.context.active_object
             sp_can.name = f"Halo_Spotlight_{a_deg:.1f}_{r_spot:.1f}"
             sp_can.data.materials.append(mats["Mat_Dark_Metal"])
             set_collection(sp_can, coll_core)
-            bpy.ops.mesh.primitive_cylinder_add(radius=0.022, depth=0.010, location=(math.cos(a) * r_spot, math.sin(a) * r_spot, 5.344), vertices=12)
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.028, depth=0.012, location=(math.cos(a) * r_spot, math.sin(a) * r_spot, 5.332), vertices=12)
             sp_led = bpy.context.active_object
             sp_led.name = f"Halo_SpotlightLED_{a_deg:.1f}_{r_spot:.1f}"
             sp_led.data.materials.append(mats["Mat_Warm_Lamp"])
             set_collection(sp_led, coll_core)
 
     for c_i, (cx, cy, c_len) in enumerate([
-        (2.38, 1.85, 5.8), (-2.38, 1.85, 5.8), (2.38, -1.85, 5.8), (-2.38, -1.85, 5.8),
-        (0.0, 3.34, 5.4), (0.0, -3.34, 5.4), (3.34, 0.0, 5.4), (-3.34, 0.0, 5.4),
+        (2.40, 1.80, 5.8), (-2.40, 1.80, 5.8), (2.40, -1.80, 5.8), (-2.40, -1.80, 5.8),
+        (0.0, 3.38, 5.2), (0.0, -3.38, 5.2), (3.38, 0.0, 5.2), (-3.38, 0.0, 5.2),
     ]):
-        bpy.ops.mesh.primitive_cylinder_add(radius=0.005, depth=c_len, location=(cx, cy, 5.56 + c_len * 0.5), vertices=8)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.011, depth=c_len, location=(cx, cy, 5.56 + c_len * 0.5), vertices=10)
         cab = bpy.context.active_object
         cab.name = f"Ceiling_Rigging_Cable_{c_i+1}"
         cab.data.materials.append(mats["Mat_Dark_Metal"])
         set_collection(cab, coll_core)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.028, depth=0.14, location=(cx, cy, 5.66), vertices=12)
+        cpl = bpy.context.active_object
+        cpl.name = f"Cable_Turnbuckle_{c_i+1}"
+        cpl.data.materials.append(mats["Mat_Chrome"])
+        set_collection(cpl, coll_core)
 
     # --------------------------------------------------------------------------
     # 4. 4 QUADRANT PERIMETER WALLS, BRANDING PLAQUES, MASHRABIYA & TOTEMS
@@ -1960,11 +1993,15 @@ def create_tripo_stand_v10():
     create_profiled_ribbon_wall("SE_Perimeter_Wall", se_path, 0.24, z_deck, lambda x, y, s, ts: smooth_dip_interval(x, 2.95, 3.55, 7.35, 7.95, smooth_taper_end(s, ts, 2.20, 1.25), 0.42) if y < -9.20 else smooth_taper_end(s, ts, 2.20, 1.25), mats["Mat_Corian_White"], mats["Mat_Champagne_Gold"], mats["Mat_Neon_Cyan"], mats["Mat_Dark_Metal"], coll_se)
 
     se_south_mash_pts = [(3.35 + (7.55 - 3.35) * (k / 16), -9.70) for k in range(17)]
-    create_mashrabiya_curved_lattice("SE_South_Window_Mashrabiya", se_south_mash_pts, z_deck + 0.42, z_deck + 2.20, 0.08, mats["Mat_Mashrabiya_Gold"], coll_se, n_diag_u=30, n_diag_v=8, add_stars=True)
+    se_mash = create_mashrabiya_curved_lattice("SE_South_Window_Mashrabiya", se_south_mash_pts, z_deck + 0.42, z_deck + 2.20, 0.08, mats["Mat_Mashrabiya_Gold"], coll_se, n_diag_u=30, n_diag_v=8, add_stars=True)
+    se_mash.location.x = -1.9093
+    se_mash.scale.x = 1.334
 
     # Matching intricate gold filigree mesh in symmetrical SW South facade window cutout!
     sw_south_mash_pts = [(-7.35 + (-3.75 - (-7.35)) * (k / 16), -9.70) for k in range(17)]
-    create_mashrabiya_curved_lattice("SW_South_Window_Mashrabiya", sw_south_mash_pts, z_deck + 0.56, z_deck + 2.20, 0.08, mats["Mat_Mashrabiya_Gold"], coll_sw, n_diag_u=28, n_diag_v=7, add_stars=True)
+    sw_mash = create_mashrabiya_curved_lattice("SW_South_Window_Mashrabiya", sw_south_mash_pts, z_deck + 0.56, z_deck + 2.20, 0.08, mats["Mat_Mashrabiya_Gold"], coll_sw, n_diag_u=28, n_diag_v=7, add_stars=True)
+    sw_mash.location.x = 3.1197
+    sw_mash.scale.x = 1.5536
 
     # Matching interior boulevard portal filigree accent screens across all 4 quadrants
     for pf_name, pf_pts, pf_coll in [
@@ -2870,6 +2907,15 @@ def create_tripo_stand_v10():
         set_collection(p_tchs, coll_sw)
         create_uv_flat_panel(f"SW_IslandPod_TabletScreen_{b_idx+1}", (kbx - math.cos(pm_a) * 0.008, kby - math.sin(pm_a) * 0.008, z_deck + 0.545), (0.008, 0.20, 0.134), (0, math.radians(24), pm_a + math.pi), mats["Mat_Executive_UI"], coll_sw, uv_face="Y_Z")
 
+    bpy.context.view_layer.update()
+    m_pod1 = Matrix.Translation((0.6266, 0.1466, 0.0))
+    m_pod2 = Matrix.Translation((-0.0276, 0.2293, 0.0)) @ Matrix.Rotation(0.0511, 4, 'Z')
+    for obj in bpy.data.objects:
+        if obj.name.startswith("SW_IslandPod_") and obj.name.endswith("_1"):
+            obj.matrix_world = m_pod1 @ obj.matrix_world
+        elif obj.name.startswith("SW_IslandPod_") and obj.name.endswith("_2"):
+            obj.matrix_world = m_pod2 @ obj.matrix_world
+
     create_sculpted_planter("SW_Lounge_Planter", -2.75, -8.85, z_deck, mats["Mat_Corian_White"], mats["Mat_Champagne_Gold"], mats["Mat_Soil_Dark"], mats["Mat_Wood_Walnut"], mats["Mat_Botanical_Leaf"], coll_sw, scale_f=0.95, mat_leaf_young=mats["Mat_Botanical_Leaf_Young"])
 
     # --------------------------------------------------------------------------
@@ -3156,6 +3202,16 @@ def create_tripo_stand_v10():
         tum.data.materials.append(mats["Mat_Glass_Diorama"])
         set_collection(tum, coll_se)
 
+    bpy.context.view_layer.update()
+    m_br = (
+        Matrix.Translation((-4.3383, -3.3233, -0.059))
+        @ Matrix.Rotation(0.4852, 4, 'Z')
+        @ Matrix.Diagonal((1.2503, 1.2503, 1.05, 1.0))
+    )
+    for obj in bpy.data.objects:
+        if obj.name.startswith("SE_BR_"):
+            obj.matrix_world = m_br @ obj.matrix_world
+
     maj_floor_pts = arc_points(7.42, -4.18, 2.04, 0.0, 2 * math.pi, steps=40)[:-1]
     extrude_closed_2d_slab("SE_VIP_Majlis_Wood_Floor", maj_floor_pts, z_deck, z_deck + 0.018, mats["Mat_Wood_Majlis"], coll_se, bevel_top=0.006)
     maj_rug_pts = arc_points(7.42, -4.18, 1.72, 0.0, 2 * math.pi, steps=36)[:-1]
@@ -3299,28 +3355,51 @@ def create_tripo_stand_v10():
     # --------------------------------------------------------------------------
     # 9. CAMERAS, PHOTOREALISTIC LIGHTING & AGX COLOR MANAGEMENT
     # --------------------------------------------------------------------------
-    def add_aimed_camera(name, loc, target=(0, 0, 1.0), lens=42):
+    def add_aimed_camera(name, loc, target=(0, 0, 1.0), lens=42, rot=None):
         cam_data = bpy.data.cameras.new(name)
         cam_data.lens = lens
         cam_data.clip_end = 500.0
         cam_obj = bpy.data.objects.new(name, cam_data)
         cam_obj.location = loc
-        cam_obj.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        cam_obj.rotation_euler = rot if rot is not None else (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
         coll_lights.objects.link(cam_obj)
         return cam_obj
 
-    cam_main = add_aimed_camera("Cam_01_Input_Isometric", (0.0, -27.5, 23.0), (0.0, 0.0, 1.4), lens=32)
-    add_aimed_camera("Cam_02_Tripo_Elevated_Front", (-8.0, -26.5, 10.5), (0.0, 0.0, 1.8), lens=32)
-    add_aimed_camera("Cam_03_TopDown_Plan", (0.0, -0.01, 34.0), (0.0, 0.0, 0.0), lens=32)
-    add_aimed_camera("Cam_04_SE_Majlis_Side", (21.0, -14.5, 8.8), (2.0, -2.0, 1.4), lens=32)
-    add_aimed_camera("Cam_05_Closeup_Diorama_Core", (-1.6, -11.5, 7.0), (1.8, 2.2, 2.0), lens=28)
-    add_aimed_camera("Cam_06_Closeup_NW_IT_Screens", (-2.0, 2.0, 3.05), (-6.50, 6.50, 1.12), lens=22)
-    add_aimed_camera("Cam_07_Closeup_SW_Bar", (-2.1, -2.1, 3.10), (-6.80, -6.40, 1.05), lens=22)
-    add_aimed_camera("Cam_08_Closeup_SE_Boardroom_Majlis", (1.85, -1.85, 3.30), (6.20, -5.20, 1.15), lens=21)
+    cam_main = add_aimed_camera("Cam_01_Input_Isometric", (0.0151, -28.2054, 22.1019), lens=38.0, rot=(0.905, 0.0, 0.0))
+    add_aimed_camera("Cam_02_Tripo_Elevated_Front", (-7.4585, -26.672, 10.4809), lens=34.0, rot=(1.2383, -0.0084, -0.2931))
+    add_aimed_camera("Cam_03_TopDown_Plan", (0.0, -0.01, 34.0), lens=32.0, rot=(0.0, 0.0, 0.0))
+    add_aimed_camera("Cam_04_SE_Majlis_Side", (21.9531, -13.3893, 8.2291), lens=32.0, rot=(1.2562, 0.0, 0.9889))
+    add_aimed_camera("Cam_05_Closeup_Diorama_Core", (-3.5784, -10.9322, 6.4059), lens=28.0, rot=(1.235, 0.0, -0.4201))
+    add_aimed_camera("Cam_06_Closeup_NW_IT_Screens", (-2.0, 2.0, 2.8595), lens=22.0, rot=(1.2763, 0.0, 0.7854))
+    add_aimed_camera("Cam_07_Closeup_SW_Bar", (-2.1, -2.1, 3.1), lens=22.0, rot=(1.2594, -0.008, 2.3144))
+    add_aimed_camera("Cam_08_Closeup_SE_Boardroom_Majlis", (1.894, -1.8073, 3.3023), lens=21.0, rot=(1.1929, 0.0, -2.3574))
     scene.camera = cam_main
     scene.render.resolution_x = 1920
     scene.render.resolution_y = 1080
     scene.render.resolution_percentage = 100
+
+    # Configure Cycles GPU (prefer OptiX, fallback CUDA) with OpenImageDenoise & 1000 adaptive samples
+    scene.render.engine = 'CYCLES'
+    try:
+        c_prefs = bpy.context.preferences.addons['cycles'].preferences
+        for gpu_backend in ('OPTIX', 'CUDA'):
+            try:
+                c_prefs.compute_device_type = gpu_backend
+                c_prefs.get_devices()
+                gpu_devs = [d for d in c_prefs.devices if d.type == gpu_backend]
+                if gpu_devs:
+                    for d in c_prefs.devices:
+                        d.use = (d.type == gpu_backend)
+                    scene.cycles.device = 'GPU'
+                    break
+            except Exception:
+                pass
+    except Exception:
+        pass
+    scene.cycles.samples = 1000
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.01
+    scene.cycles.use_denoising = True
 
     # AgX Color Management for filmic highlights without clipped whites or washed-out emissives
     try:
@@ -3336,7 +3415,7 @@ def create_tripo_stand_v10():
     world.use_nodes = True
     wt_nodes, wt_links = world.node_tree.nodes, world.node_tree.links
     bg = wt_nodes.get("Background")
-    bg.inputs["Strength"].default_value = 0.58
+    bg.inputs["Strength"].default_value = 0.38
     w_tc = wt_nodes.new("ShaderNodeTexCoord")
     w_sep = wt_nodes.new("ShaderNodeSeparateXYZ")
     wt_links.new(w_tc.outputs["Generated"], w_sep.inputs["Vector"])
