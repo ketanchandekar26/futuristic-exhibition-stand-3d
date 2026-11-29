@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futuristic Exhibition Stand — Post-Production & 3D Showcase</title>
+  <style>
+    :root {
+      --bg: #0b0f16;
+      --panel: #131a26;
+      --border: rgba(94, 218, 255, 0.22);
+      --accent: #38dcff;
+      --gold: #d4b06a;
+      --text: #eef4fb;
+      --muted: #93a5bc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131d2d 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+    }
+    .container { width: 100%; max-width: 1220px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 700; letter-spacing: 0.01em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #1a2434; }
+    .btn.active { background: rgba(56, 220, 255, 0.16); border-color: var(--accent); color: var(--accent); }
+
+    /* Main Slider Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070a0f;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+    .raw-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .raw-overlay img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 220, 255, 0.9);
+      pointer-events: none;
+      display: none;
+      z-index: 6;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(11, 15, 22, 0.92);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: ew-resize;
+      z-index: 7;
+      display: none;
+      pointer-events: auto;
+    }
+
+    /* Left & Right Arrow Buttons */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 76px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(8, 12, 18, 0.65);
+      color: #fff;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      z-index: 8;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .nav-arrow:hover {
+      background: rgba(18, 28, 42, 0.9);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+
+    /* Caption Bar */
+    .caption-bar {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      z-index: 8;
+      background: rgba(9, 13, 20, 0.82);
+      border: 1px solid rgba(94, 218, 255, 0.3);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .badge {
+      background: rgba(56, 220, 255, 0.18);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .badge.raw {
+      background: rgba(212, 176, 106, 0.2);
+      color: var(--gold);
+    }
+
+    /* Slider Scrub Bar + Controls */
+    .controls-bar {
+      margin-top: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .slider-group {
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .dot.active { background: var(--accent); transform: scale(1.28); }
+
+    /* Thumbnails Strip */
+    .thumbs {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-arrow { width: 38px; height: 54px; font-size: 1.3rem; }
+    }
+    .thumb {
+      background: var(--panel);
+      border: 2px solid transparent;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .thumb:hover { transform: translateY(-2px); border-color: rgba(56, 220, 255, 0.5); }
+    .thumb.active { border-color: var(--accent); }
+    .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .thumb span {
+      display: block;
+      padding: 5px 7px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb.active span { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Futuristic Exhibition Stand — Post-Production &amp; Photoshop</h1>
+        <p class="subtitle">Browse all 8 views with &lt; &gt; arrows, bottom slider bar, or drag-compare against raw Blender Cycles GPU (OPTIX) renders</p>
+      </div>
+      <div class="header-actions">
+        <button id="modePost" class="btn active">Post-Production</button>
+        <button id="modeCompare" class="btn">Raw 3D vs Post Split</button>
+        <button id="modeRaw" class="btn">Raw 3D (v10 GPU)</button>
+        <a class="btn" href="https://github.com/ketanchandekar26/futuristic-exhibition-stand-3d">GitHub Repo</a>
+      </div>
+    </header>
+
+    <div class="stage-wrap" id="stage">
+      <img id="imgMain" class="slide-img" src="post_production_photoshop/v10_01_isometric.png" alt="Exhibition Stand View" />
+      <div id="rawOverlay" class="raw-overlay" style="width: 0%; display: none;">
+        <img id="imgRaw" src="v10_final/tripo_stand_v10_renders/v10_01_isometric.png" alt="Raw 3D Render" />
+      </div>
+      <div id="compareLine" class="compare-line"></div>
+      <div id="compareHandle" class="compare-handle" title="Drag left/right to compare Raw 3D vs Post-Production">&larr; &rarr;</div>
+
+      <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Previous Slide">&lsaquo;</button>
+      <button class="nav-arrow nav-next" id="btnNext" aria-label="Next Slide">&rsaquo;</button>
+
+      <div class="caption-bar">
+        <span id="viewCounter" class="badge">01 / 08</span>
+        <span id="viewTitle">Isometric Hero</span>
+        <span id="modeBadge" class="badge">Post-Production &amp; Photoshop</span>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="slider-group">
+        <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Slide:</span>
+        <input id="slideRange" type="range" min="0" max="7" value="0" aria-label="Slide selector slider" />
+      </div>
+      <div class="dots" id="dots"></div>
+      <button id="btnAuto" class="btn">Auto-Play: Off</button>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        title: "Isometric Hero",
+        post: "post_production_photoshop/v10_01_isometric.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_01_isometric.png"
+      },
+      {
+        title: "Elevated Front Overview",
+        post: "post_production_photoshop/v10_02_front_tripo.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_02_front_tripo.png"
+      },
+      {
+        title: "Top-Down Architectural Plan",
+        post: "post_production_photoshop/v10_03_topdown.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_03_topdown.png"
+      },
+      {
+        title: "SE Boardroom & Majlis Facade",
+        post: "post_production_photoshop/v10_04_se_majlis_side.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_04_se_majlis_side.png"
+      },
+      {
+        title: "Central Waterfall Core & NE Diorama",
+        post: "post_production_photoshop/v10_05_closeup_diorama_core.jpg",
+        raw: "v10_final/tripo_stand_v10_renders/v10_05_closeup_diorama_core.png"
+      },
+      {
+        title: "NW IT Cyber Command Bay",
+        post: "post_production_photoshop/v10_06_closeup_nw_screens.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_06_closeup_nw_screens.png"
+      },
+      {
+        title: "SW Visitor Lounge & Espresso Bar",
+        post: "post_production_photoshop/v10_07_closeup_sw_bar.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_07_closeup_sw_bar.png"
+      },
+      {
+        title: "SE Glass Boardroom & VIP Majlis",
+        post: "post_production_photoshop/v10_08_closeup_se_boardroom_majlis.png",
+        raw: "v10_final/tripo_stand_v10_renders/v10_08_closeup_se_boardroom_majlis.png"
+      }
+    ];
+
+    let idx = 0;
+    let mode = "post"; // "post" | "compare" | "raw"
+    let splitPct = 50;
+    let timer = null;
+
+    const imgMain = document.getElementById("imgMain");
+    const imgRaw = document.getElementById("imgRaw");
+    const rawOverlay = document.getElementById("rawOverlay");
+    const compareLine = document.getElementById("compareLine");
+    const compareHandle = document.getElementById("compareHandle");
+    const viewCounter = document.getElementById("viewCounter");
+    const viewTitle = document.getElementById("viewTitle");
+    const modeBadge = document.getElementById("modeBadge");
+    const slideRange = document.getElementById("slideRange");
+    const dotsEl = document.getElementById("dots");
+    const thumbsEl = document.getElementById("thumbs");
+    const stage = document.getElementById("stage");
+
+    SLIDES.forEach((s, i) => {
+      const d = document.createElement("button");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      d.title = s.title;
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
+
+      const t = document.createElement("button");
+      t.className = "thumb" + (i === 0 ? " active" : "");
+      t.innerHTML = `<img src="${s.post}" alt="${s.title}"><span>${String(i + 1).padStart(2, "0")}. ${s.title}</span>`;
+      t.onclick = () => goTo(i);
+      thumbsEl.appendChild(t);
+    });
+
+    function syncStageSize() {
+      if (mode === "compare") {
+        rawOverlay.style.display = "block";
+        rawOverlay.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+        rawOverlay.style.width = "100%";
+        compareLine.style.display = "block";
+        compareHandle.style.display = "block";
+        compareLine.style.left = splitPct + "%";
+        compareHandle.style.left = splitPct + "%";
+      } else {
+        rawOverlay.style.display = "none";
+        compareLine.style.display = "none";
+        compareHandle.style.display = "none";
+      }
+    }
+
+    function render() {
+      const s = SLIDES[idx];
+      imgMain.src = (mode === "raw") ? s.raw : s.post;
+      imgRaw.src = s.raw;
+      viewCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
+      viewTitle.textContent = s.title;
+      slideRange.value = String(idx);
+
+      document.querySelectorAll(".dot").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".thumb").forEach((el, i) => el.classList.toggle("active", i === idx));
+
+      document.getElementById("modePost").classList.toggle("active", mode === "post");
+      document.getElementById("modeCompare").classList.toggle("active", mode === "compare");
+      document.getElementById("modeRaw").classList.toggle("active", mode === "raw");
+
+      if (mode === "post") {
+        modeBadge.textContent = "Post-Production & Photoshop";
+        modeBadge.className = "badge";
+      } else if (mode === "raw") {
+        modeBadge.textContent = "Raw 3D Cycles GPU";
+        modeBadge.className = "badge raw";
+      } else {
+        modeBadge.textContent = "Left: Raw 3D  |  Right: Post-Production";
+        modeBadge.className = "badge";
+      }
+      syncStageSize();
+    }
+
+    function goTo(newIdx) {
+      idx = (newIdx + SLIDES.length) % SLIDES.length;
+      render();
+    }
+
+    document.getElementById("btnPrev").onclick = () => goTo(idx - 1);
+    document.getElementById("btnNext").onclick = () => goTo(idx + 1);
+    slideRange.oninput = (e) => goTo(parseInt(e.target.value, 10));
+
+    document.getElementById("modePost").onclick = () => { mode = "post"; render(); };
+    document.getElementById("modeCompare").onclick = () => { mode = "compare"; render(); };
+    document.getElementById("modeRaw").onclick = () => { mode = "raw"; render(); };
+
+    document.getElementById("btnAuto").onclick = (e) => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        e.target.textContent = "Auto-Play: Off";
+        e.target.classList.remove("active");
+      } else {
+        timer = setInterval(() => goTo(idx + 1), 3200);
+        e.target.textContent = "Auto-Play: On";
+        e.target.classList.add("active");
+      }
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goTo(idx - 1);
+      if (e.key === "ArrowRight") goTo(idx + 1);
+    });
+
+    // Drag handle for split comparison
+    let dragging = false;
+    function updateSplit(clientX) {
+      const rect = stage.getBoundingClientRect();
+      splitPct = Math.max(5, Math.min(95, ((clientX - rect.left) / rect.width) * 100));
+      syncStageSize();
+    }
+    compareHandle.addEventListener("mousedown", () => dragging = true);
+    window.addEventListener("mouseup", () => dragging = false);
+    window.addEventListener("mousemove", (e) => { if (dragging) updateSplit(e.clientX); });
+    compareHandle.addEventListener("touchstart", () => dragging = true, { passive: true });
+    window.addEventListener("touchend", () => dragging = false);
+    window.addEventListener("touchmove", (e) => { if (dragging && e.touches[0]) updateSplit(e.touches[0].clientX); }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

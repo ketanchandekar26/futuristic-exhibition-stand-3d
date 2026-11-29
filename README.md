@@ -3,56 +3,28 @@
 Procedural Blender 4.3 / 4.5 LTS (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition pavilion built cleanly from scratch across all progressive iterations (`option4`/`v1` through `v10`), culminating in photorealistic **Post-Production & Photoshop** renders. Every version's script, `.blend`, `.glb`, `.obj`/`.mtl`, procedural textures, Cycles renders, and post-production finals are included to show the complete visual evolution.
 
 <p align="center">
-  <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/"><b>&#9654;&nbsp;Open&nbsp;Interactive&nbsp;Post-Production&nbsp;Slider&nbsp;Viewer&nbsp;(&larr;&nbsp;/&nbsp;&rarr;&nbsp;Arrow&nbsp;Keys&nbsp;&amp;&nbsp;Slider&nbsp;Bar)</b></a><br>
-  <sub>Drag the horizontal scroll bar below across all 8 Post-Production &amp; Photoshop views, or click <b>&lsaquo; / &rsaquo;</b> on any slide for keyboard arrow &amp; range-slider navigation.</sub>
+  <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/">
+    <img src="post_production_photoshop/post_production_showcase.webp" alt="Post-Production &amp; Photoshop 8-View Slideshow" width="900">
+  </a>
+  <br>
+  <b><a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/">&#9664; Open Interactive &lt; &gt; Slider &amp; Raw-vs-Post Split Viewer (All 8 Views) &#9654;</a></b>
 </p>
 
-<table>
-  <tbody>
-    <tr>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-1"><img src="post_production_photoshop/v10_01_isometric.png" alt="01 Isometric Overview" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-8"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-2"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>01 / 08 · Isometric Overview</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-2"><img src="post_production_photoshop/v10_02_front_tripo.png" alt="02 Elevated Front Approach" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-1"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-3"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>02 / 08 · Elevated Front Approach</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-3"><img src="post_production_photoshop/v10_03_topdown.png" alt="03 Top-Down Architectural Plan" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-2"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-4"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>03 / 08 · Top-Down Architectural Plan</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-4"><img src="post_production_photoshop/v10_04_se_majlis_side.png" alt="04 SE VIP Majlis Exterior" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-3"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-5"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>04 / 08 · SE VIP Majlis Exterior</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-5"><img src="post_production_photoshop/v10_05_closeup_diorama_core.jpg" alt="05 Central Waterfall Core & NE Diorama" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-4"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-6"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>05 / 08 · Central Waterfall Core &amp; NE Diorama</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-6"><img src="post_production_photoshop/v10_06_closeup_nw_screens.png" alt="06 NW IT Command Bay" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-5"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-7"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>06 / 08 · NW IT Command Bay</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-7"><img src="post_production_photoshop/v10_07_closeup_sw_bar.png" alt="07 SW Lounge & Espresso Bar" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-6"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-8"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>07 / 08 · SW Lounge &amp; Espresso Bar</b>
-      </td>
-      <td align="center">
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-8"><img src="post_production_photoshop/v10_08_closeup_se_boardroom_majlis.png" alt="08 SE Boardroom & VIP Majlis" width="760"></a><br>
-        <a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-7"><b>&#9664;&nbsp;Prev</b></a>&nbsp;<code>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●</code>&nbsp;<a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/#slide-1"><b>Next&nbsp;&#9654;</b></a><br>
-        <b>08 / 08 · SE Boardroom &amp; VIP Majlis</b>
-      </td>
-    </tr>
-  </tbody>
-</table>
+<details>
+  <summary><b>Browse All 8 Post-Production &amp; Photoshop Views Individually</b></summary>
+
+| View | Preview (`Post-Production & Photoshop`) |
+|---|---|
+| **01. Isometric Hero** | ![01 Isometric](post_production_photoshop/v10_01_isometric.png) |
+| **02. Elevated Front** | ![02 Front](post_production_photoshop/v10_02_front_tripo.png) |
+| **03. Top-Down Plan** | ![03 TopDown](post_production_photoshop/v10_03_topdown.png) |
+| **04. SE Majlis Side** | ![04 SE Side](post_production_photoshop/v10_04_se_majlis_side.png) |
+| **05. Central Core & NE Diorama** | ![05 Core](post_production_photoshop/v10_05_closeup_diorama_core.jpg) |
+| **06. NW IT Command Bay** | ![06 NW](post_production_photoshop/v10_06_closeup_nw_screens.png) |
+| **07. SW Lounge & Espresso Bar** | ![07 SW](post_production_photoshop/v10_07_closeup_sw_bar.png) |
+| **08. SE Boardroom & VIP Majlis** | ![08 SE](post_production_photoshop/v10_08_closeup_se_boardroom_majlis.png) |
+
+</details>
 
 ---
 
@@ -175,8 +147,8 @@ Procedural Blender 4.3 / 4.5 LTS (`bmesh` + NumPy procedural PBR) 20 m × 20 m e
 
 ```text
 ├── README.md
-├── docs/                         # Interactive GitHub Pages Post-Production slider viewer
-├── post_production_photoshop/    # Realistic Post-Production & Photoshop renders (all 8 views)
+├── index.html                    # Interactive < > slider showcase (GitHub Pages)
+├── post_production_photoshop/    # Realistic Post-Production & Photoshop renders (all 8 views + showcase WebP)
 ├── scripts/                      # All generator scripts from v1 (option4) to v10
 ├── v10_final/                    # Latest v10 exports (.blend, .glb, .obj, .mtl, textures, 1080p GPU renders)
 └── versions/                     # Full evolution archive (v01_option4 through v09)
