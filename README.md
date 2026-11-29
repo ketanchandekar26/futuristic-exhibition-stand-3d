@@ -1,20 +1,41 @@
 # Futuristic Exhibition Stand 3D Model (`v1`–`v10`)
 
-Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition pavilion built cleanly from scratch across ten progressive iterations (`option4` / `v1` through `v10`).
+Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition pavilion built cleanly from scratch across all progressive iterations (`option4`/`v1` through `v10`). Every version's script, `.blend`, `.glb`, `.obj`/`.mtl`, procedural textures, and Cycles renders are included to show the complete visual evolution.
 
 ![Isometric Exhibition Stand View](v10_final/tripo_stand_v10_renders/v10_01_isometric.png)
 
-## Highlights (`v10` Final — Full HD `1920 × 1080` Renders)
+---
 
-- **Central Atrium Core & Halo Chandelier:** 360° seamless LED column cascading cyan waterfall visuals over an obsidian reflective corridor base, crowned with a matte black inner bore and 4 coplanar brushed dark-titanium suspended halo rings featuring dual inner/outer cyan edge emitters and thin suspension cables.
-- **NW — IT Security Command Bay:** BMesh-lofted white Corian hourglass saddle touch table with an arched charcoal-grey recessed waist pocket and flush Radar HUD touchscreen, facing 3 monolithic tempered glass steles mounted in floor channels with upper holographic displays.
-- **NE — Smart City OT Diorama Bay:** Rounded-square white Corian diorama plinth with cyan floor-foot underglow atop a brushed champagne-bronze floor disc, framing deep emerald park lawns, dark asphalt avenues, dark slate & smoked-glass skyscrapers, and a glowing ice-cyan central complex.
-- **SW — Visitor Lounge & Specialty Espresso Bar:** Curved fluted champagne-gold espresso counter (`SW_Espresso_Machine_Chrome` with PID OLED readout, twin pressure gauges, and articulated steam wands), digital coffee grinder, POS station with contactless NFC tap terminal, vaulted Mashrabiya lattice seating, and tilted tablet docks with Qi charging pads.
-- **SE — Curved Bent-Glass Boardroom & VIP Majlis:** Curved bent-glass executive boardroom housing 6 open 110° anodized ultrabooks with glowing UI displays, a 360° Conference Smart Speakerphone & Camera Hub, 4K presentation TV with rear cooling pod & overhead AI camera soundbar, adjacent vaulted filigree brass Mashrabiya Majlis with hanging lanterns, and multi-tier branched botanical planters across every corner.
+## Visual Progress Timeline (`v1` → `v10`)
+
+| Version | Preview Render | Key Milestones | Assets & Script |
+|---|---|---|---|
+| **v1 (`option4` Initial)** | ![v1](versions/v01_option4/v01_v02_renders/v01_option4_initial.png) | Initial 4-quadrant floorplan blockout, glowing center cylinder, basic white slab deck | [scripts/generate_option4_stand.py](scripts/generate_option4_stand.py) · [v01_v02_renders](versions/v01_option4/v01_v02_renders) |
+| **v1b (`detailed`)** | ![v1b](versions/v01_option4/v01_v02_renders/v01b_detailed_stand.png) | Added perimeter curved walls, obsidian cross-corridor tracks, and concentric ring halos | [scripts/build_detailed_stand.py](scripts/build_detailed_stand.py) |
+| **v2 (`exact`)** | ![v2](versions/v01_option4/v01_v02_renders/v02_exact_isometric.png) | Refined curved quadrant walls, early NE diorama cube cluster, SW pergola slats, and topdown view ([topdown](versions/v01_option4/v01_v02_renders/v02_exact_topdown.png)) | [scripts/build_exact_stand_v2.py](scripts/build_exact_stand_v2.py) · [v01_option4](versions/v01_option4) |
+| **v3 (Tripo Layout)** | ![v3](versions/v03/tripo_stand_v3_renders/preview_01_isometric.png) | Rebuilt around Tripo3D silhouette: sculpted perimeter wall tapers, obsidian boulevard tracks, NW radar table + 3 walls | [scripts/build_tripo_stand_v3.py](scripts/build_tripo_stand_v3.py) · [v03 renders (4)](versions/v03/tripo_stand_v3_renders) |
+| **v4 (Arch Detailing)** | ![v4](versions/v04/tripo_stand_v4_renders/v4_01_isometric.png) | Detailed zone totems, console monitors/stools, NE smart-city diorama elements, SW espresso bar & lounge seating | [scripts/build_tripo_stand_v4.py](scripts/build_tripo_stand_v4.py) · [v04 renders (5)](versions/v04/tripo_stand_v4_renders) |
+| **v5 (Sculpted Furniture)** | ![v5](versions/v05/tripo_stand_v5_renders/v5_01_isometric.png) | Segmented curved Majlis/lounge sofas, fluted brass tables, bent-glass boardroom enclosure, barstools & bottles | [scripts/build_tripo_stand_v5.py](scripts/build_tripo_stand_v5.py) · [v05 renders (6)](versions/v05/tripo_stand_v5_renders) |
+| **v6 (Procedural UI Textures)** | ![v6](versions/v06/tripo_stand_v6_renders/v6_01_isometric.png) | Packed NumPy-generated UV textures: Radar HUD, SCADA telemetry, holographic glass overlay, executive brief, LED waterfall | [scripts/build_tripo_stand_v6.py](scripts/build_tripo_stand_v6.py) · [v06 renders (7)](versions/v06/tripo_stand_v6_renders) |
+| **v7 (Mashrabiya Filigree)** | ![v7](versions/v07/tripo_stand_v7_renders/v7_01_isometric.png) | Vaulted 3D octagram lattice filigree Mashrabiya arcades across SE/SW facades, portal accent screens, lantern chandelier trio | [scripts/build_tripo_stand_v7.py](scripts/build_tripo_stand_v7.py) · [v07 renders (8)](versions/v07/tripo_stand_v7_renders) |
+| **v8 (Smooth PBR & AgX)** | ![v8](versions/v08/tripo_stand_v8_renders/v8_01_isometric.png) | Angle-aware BMesh edge-split smoothing, seamless surface PBR textures (concrete, Calacatta marble, walnut, oak slats, woven rug, cream leather) & `AgX` studio lighting | [scripts/build_tripo_stand_v8.py](scripts/build_tripo_stand_v8.py) · [v08 renders (8)](versions/v08/tripo_stand_v8_renders) |
+| **v9 (Botanical & Electronics)** | ![v9](versions/v09/tripo_stand_v9_renders/v9_01_isometric.png) | Branched trunks + multi-tone botanical leaf planters, articulated VESA arms/backpacks/webcams, backlit keyboards, espresso gauges/PID OLED, NFC totems, 6 open laptops + 360° speaker hub | [scripts/build_tripo_stand_v9.py](scripts/build_tripo_stand_v9.py) · [v09 renders (8)](versions/v09/tripo_stand_v9_renders) |
+| **v10 (Final — 1920 × 1080)** | ![v10](v10_final/tripo_stand_v10_renders/v10_01_isometric.png) | Dual-edge cyan halo rings & slim waterfall floor tracks, continuous charcoal-pocket saddle touch table + floor-mounted glass steles, high-contrast NE diorama, `1920 × 1080` renders | [scripts/build_tripo_stand_v10.py](scripts/build_tripo_stand_v10.py) · [v10 renders (8)](v10_final/tripo_stand_v10_renders) |
 
 ---
 
-## Full HD Gallery (`1920 × 1080` Cycles CPU, 64 Samples, AgX)
+## Key Detail Evolution (`v6` → `v10`)
+
+| Area | Earlier Iteration | Latest (`v10` at `1920 × 1080`) |
+|---|---|---|
+| **Central Core & NE Diorama** | ![v6 Core](versions/v06/tripo_stand_v6_renders/v6_05_closeup_diorama_core.png) | ![v10 Core](v10_final/tripo_stand_v10_renders/v10_05_closeup_diorama_core.png) |
+| **NW Command Bay** | ![v7 NW](versions/v07/tripo_stand_v7_renders/v7_06_closeup_nw_screens.png) | ![v10 NW](v10_final/tripo_stand_v10_renders/v10_06_closeup_nw_screens.png) |
+| **SW Lounge & Espresso Bar** | ![v5 SW](versions/v05/tripo_stand_v5_renders/v5_06_closeup_sw_bar.png) | ![v10 SW](v10_final/tripo_stand_v10_renders/v10_07_closeup_sw_bar.png) |
+| **SE Boardroom & VIP Majlis** | ![v8 SE](versions/v08/tripo_stand_v8_renders/v8_08_closeup_se_boardroom_majlis.png) | ![v10 SE](v10_final/tripo_stand_v10_renders/v10_08_closeup_se_boardroom_majlis.png) |
+
+---
+
+## Full HD Gallery (`v10` — `1920 × 1080` Cycles CPU, 64 Samples, AgX)
 
 | View | Preview |
 |---|---|
@@ -36,30 +57,17 @@ Procedural Blender 4.3 (`bmesh` + NumPy procedural PBR) 20 m × 20 m exhibition 
 ├── scripts/                      # All generator scripts from v1 (option4) to v10
 ├── v10_final/                    # Latest v10 exports (.blend, .glb, .obj, .mtl, textures, 1080p renders)
 └── versions/                     # Full evolution archive (v01_option4 through v09)
-    ├── v01_option4/
-    ├── v03/
-    ├── v04/
-    ├── v05/
-    ├── v06/
-    ├── v07/
-    ├── v08/
-    └── v09/
+    ├── v01_option4/              # Includes v01_v02_renders/
+    ├── v03/                      # Includes tripo_stand_v3_renders/
+    ├── v04/                      # Includes tripo_stand_v4_renders/
+    ├── v05/                      # Includes tripo_stand_v5_renders/
+    ├── v06/                      # Includes tripo_stand_v6_renders/ & textures/
+    ├── v07/                      # Includes tripo_stand_v7_renders/ & textures/
+    ├── v08/                      # Includes tripo_stand_v8_renders/ & textures/
+    └── v09/                      # Includes tripo_stand_v9_renders/ & textures/
 ```
 
-> **Note:** Complete bundled ZIP archive (`tripo_stand_v10_package.zip`) is attached under **GitHub Releases** (`v10.0`). Every `.mtl` file uses relative `tripo_stand_v*_textures/` paths so opening any `.obj` loads textures cleanly in-place.
-
-## Version Evolution
-
-| Version | Generator Script | Major Upgrade |
-|---|---|---|
-| `v1` (`option4`) | `scripts/generate_option4_stand.py` | Initial 4-quadrant stand layout and central LED atrium column |
-| `v2` (`detailed`) | `scripts/build_detailed_stand.py`, `scripts/build_exact_stand_v2.py` | Expanded architectural furniture, desks, screens, and lighting |
-| `v3`–`v5` | `scripts/build_tripo_stand_v3.py` .. `v5.py` | Tripo3D-matched quadrant geometry, sculpted sofa/counters, close-up cameras |
-| `v6` | `scripts/build_tripo_stand_v6.py` | Procedural NumPy UI textures (Radar HUD, SCADA telemetry, waterfall, executive UI) |
-| `v7` | `scripts/build_tripo_stand_v7.py` | Vaulted 3D octagram filigree Mashrabiya geometry and architectural furniture detailing |
-| `v8` | `scripts/build_tripo_stand_v8.py` | Angle-aware smooth shading + seamless PBR surface textures (`AgX` studio lighting) |
-| `v9` | `scripts/build_tripo_stand_v9.py` | Multi-tier botanical leaf plants, articulated monitor arms/backpacks, espresso hardware & open laptops |
-| **`v10` (Final)** | `scripts/build_tripo_stand_v10.py` | Dual-edge cyan halo rings, sculpted charcoal-pocket saddle touch table, floor glass steles, high-contrast NE city diorama, and `1920 × 1080` renders |
+> **Note:** Complete bundled ZIP archive (`tripo_stand_v10_package.zip`) is attached under **GitHub Releases** ([v10.0](https://github.com/ketanchandekar26/futuristic-exhibition-stand-3d/releases/tag/v10.0)). Every `.mtl` file uses relative `tripo_stand_v*_textures/` paths so opening any `.obj` loads textures cleanly in-place.
 
 ## Regenerating in Blender
 
