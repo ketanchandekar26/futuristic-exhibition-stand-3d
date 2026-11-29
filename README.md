@@ -8,6 +8,8 @@ Procedural Blender 4.3 / 4.5 LTS (`bmesh` + NumPy procedural PBR) 20 m × 20 m e
   </a>
   <br>
   <b><a href="https://ketanchandekar26.github.io/futuristic-exhibition-stand-3d/">&#9664; Open Interactive &lt; &gt; Slider &amp; Raw-vs-Post Split Viewer (All 8 Views) &#9654;</a></b>
+  &nbsp;&bull;&nbsp;
+  <b><a href="Exhibition_Stand_3D_Portfolio.pdf">View / Download 14-Page Portfolio PDF</a></b>
 </p>
 
 <details>
@@ -147,6 +149,7 @@ Procedural Blender 4.3 / 4.5 LTS (`bmesh` + NumPy procedural PBR) 20 m × 20 m e
 
 ```text
 ├── README.md
+├── Exhibition_Stand_3D_Portfolio.pdf # 14-page visual progression & post-production portfolio PDF
 ├── index.html                    # Interactive < > slider showcase (GitHub Pages)
 ├── post_production_photoshop/    # Realistic Post-Production & Photoshop renders (all 8 views + showcase WebP)
 ├── scripts/                      # All generator scripts from v1 (option4) to v10
