@@ -1,0 +1,14 @@
+# Blender autosave backups
+*.blend1
+*.blend2
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Redundant release ZIP archives (attached to GitHub Releases)
+*_package.zip
